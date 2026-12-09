@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Shaunak Dabadghao</title>
+<link rel="stylesheet" href="_shared.css">
+<style>
+.area-intro{font-size:0.92rem;color:var(--text-muted);line-height:1.75;margin-bottom:1rem;}
+.details-body p{font-size:0.9rem;color:var(--text-muted);line-height:1.75;margin:0 0 0.9em;}
+.details-body .proj-links{font-size:0.85rem;margin-bottom:0;}
+summary .hook{font-weight:400;color:var(--text-muted);}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="index.html" class="nav-name">shaunakdabadghao</a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="research.html">Research</a></li>
+    <li><a href="consulting.html">Consulting</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+  </ul>
+</nav>
+
+<div class="content">
+  <h1>Projects</h1>
+
+  <blockquote class="reveal">
+    <p>Things I build on my own time, solo, with AI agents as the team. They keep me hands-on with the tools I bring to work, and each one holds itself to a test: a baseline to beat, a backtest that has to survive, or a build that fails if a rule is broken.</p>
+  </blockquote>
+
+  <h2>Quant &amp; finance</h2>
+
+  <details id="supply-chain-alpha" class="reveal">
+    <summary>Supply-chain alpha <span class="hook">— trading suppliers on news about their customers</span></summary>
+    <div class="dtag-row"><span class="tag">Factor research</span><span class="tag">Supply networks</span><span class="tag">Python</span><span class="tag">Private repo</span></div>
+    <div class="details-body">
+      <p>An equity strategy built on a dollar-weighted graph of buyer-supplier relationships between listed firms. When a large customer reports news, its suppliers' stocks tend to react late; the strategy measures each supplier's exposure in dollars and trades the lag.</p>
+      <p>It grows out of my research on how shocks travel through supply networks. The signal is validated on its own before any backtest, and a leakage check guards against look-ahead bias. Every trade records its causal chain: which firm, which event, which link, how much exposure.</p>
+      <p class="proj-links">In progress. The code is private for now and the underlying data is licensed.</p>
+    </div>
+  </details>
+
+  <details id="vix-momentum" class="reveal">
+    <summary>VIX momentum <span class="hook">— a short-volatility strategy where the risk layer is the point</span></summary>
+    <div class="dtag-row"><span class="tag">Volatility</span><span class="tag">Backtesting</span><span class="tag">Risk controls</span><span class="tag">Private repo</span></div>
+    <div class="details-body">
+      <p>Holds a short-volatility fund while the VIX term structure is calm, and cash otherwise. I rebuilt the index from raw VIX futures settlements so the backtest could run through 2008, 2018 and 2020.</p>
+      <p>The backtest's honest answer: the signal sidesteps slow crises but cannot dodge one-day spikes, and on its own it suffers drawdowns of 70–90%. So the work is in the risk layer: a position cap, a kill switch, and same-day execution, because trading one day late turned the February 2018 crash into a near-total loss.</p>
+      <p class="proj-links">Paper trading only. Private repo.</p>
+    </div>
+  </details>
+
+  <details id="fantasy-football" class="reveal">
+    <summary>Fantasy football manager <span class="hook">— no strategy ships unless it beats a simple baseline</span></summary>
+    <div class="dtag-row"><span class="tag">Decision science</span><span class="tag">Backtesting</span><span class="tag">Python</span><span class="tag">Public</span></div>
+    <div class="details-body">
+      <p>A full-season manager for an ESPN fantasy league, built around one rule: no strategy ships unless it beats a simple baseline on real historical data. Several didn't, and were cut.</p>
+      <p>The draft rule that survived adds about 81 points a season over the human managers, measured by replaying a completed season using only the information available at the time. Lineups are legal by construction; waiver and trade advice is priced in championship probability and labeled as not yet validated.</p>
+      <p class="proj-links"><a href="https://shaunak3000.github.io/fantasy-football/" target="_blank">Read the strategy write-up ↗</a> &nbsp;·&nbsp; <a href="https://github.com/shaunak3000/fantasy-football" target="_blank">Code ↗</a></p>
+    </div>
+  </details>
+
+  <h2>AI agents</h2>
+
+  <details id="whatsapp-agents" class="reveal">
+    <summary>WhatsApp agents <span class="hook">— several AI agents on one number</span></summary>
+    <div class="dtag-row"><span class="tag">AI agents</span><span class="tag">TypeScript</span><span class="tag">Raspberry Pi</span><span class="tag">Private repo</span></div>
+    <div class="details-body">
+      <p>One WhatsApp number built to run several AI agents, each assigned to its own group chats. The first, Pump, coaches a friends' fitness challenge; a family wellness coach and a family finance helper come next.</p>
+      <p>A shared core holds the single connection and routes each message to the right agent. Each agent can post only to its own groups, and if one fails to load, the others keep running. The whole thing runs on a Raspberry Pi at home.</p>
+      <p class="proj-links">Live since November 2026. Private repo.</p>
+    </div>
+  </details>
+
+  <details id="snpl" class="reveal">
+    <summary>Squat Now Pay Later <span class="hook">— a fitness challenge with an AI host</span></summary>
+    <div class="dtag-row"><span class="tag">Web app</span><span class="tag">Next.js</span><span class="tag">Supabase</span><span class="tag">Claude</span><span class="tag">Private repo</span></div>
+    <div class="details-body">
+      <p>A fitness challenge for a group of friends, rebuilt from spreadsheets into a web app. Each month runs as a themed season with its own scoring rules, and an AI agent, Pump, keeps score and runs the banter in the group chat.</p>
+      <p class="proj-links">In use since May 2026. Private repo.</p>
+    </div>
+  </details>
+
+  <h2>Data &amp; visualization</h2>
+
+  <details id="starmap" class="reveal">
+    <summary>Starmap <span class="hook">— constellations are an accident of where we stand</span></summary>
+    <div class="dtag-row"><span class="tag">3D visualization</span><span class="tag">React</span><span class="tag">Three.js</span><span class="tag">Public</span></div>
+    <div class="details-body">
+      <p>A 3D map of every catalogued star within 3,000 parsecs of the Sun, set inside a modelled Milky Way. From Earth, Orion is a hunter; seen from a few hundred light years sideways, its stars turn out to sit anywhere from 26 to 1,977 light years away.</p>
+      <p>A 60-second guided tour opens the map, and every view has its own shareable link, from Orion side-on to the sky in 100,000 years.</p>
+      <p class="proj-links"><a href="https://shaunak3000.github.io/starmap/" target="_blank">Open the map ↗</a> &nbsp;·&nbsp; <a href="https://github.com/shaunak3000/starmap" target="_blank">Code ↗</a></p>
+    </div>
+  </details>
+
+  <details id="satellite-tracker" class="reveal">
+    <summary>Satellite tracker <span class="hook">— every satellite above you, right now</span></summary>
+    <div class="dtag-row"><span class="tag">Real-time data</span><span class="tag">JavaScript</span><span class="tag">Three.js</span><span class="tag">Public</span></div>
+    <div class="details-body">
+      <p>A single-page app that shows every satellite above your horizon, computed in the browser from a daily catalog of about 15,700 active satellites. No backend and no API keys.</p>
+      <p>Views include a sky dome, a side-on cross-section and a 3D globe. Click any satellite for its live position and when it will next pass overhead.</p>
+      <p class="proj-links"><a href="https://shaunak3000.github.io/satellite-tracker/" target="_blank">Open the app ↗</a> &nbsp;·&nbsp; <a href="https://github.com/shaunak3000/satellite-tracker" target="_blank">Code ↗</a></p>
+    </div>
+  </details>
+
+  <h2>Engineering</h2>
+
+  <details id="quiet-tv" class="reveal">
+    <summary>quiet-tv <span class="hook">— a calm, ad-free home screen for Google TV</span></summary>
+    <div class="dtag-row"><span class="tag">Android</span><span class="tag">Java</span><span class="tag">Public</span></div>
+    <div class="details-body">
+      <p>Frame, a home screen without ads or "for you" rows, plus a reversible list of tracking and bloat to switch off for your TV's platform. Four Java files, under 1,000 lines, and the build fails unless the app asks for exactly one permission.</p>
+      <p>On a Sony X80K it cut restart time from 54 to 46 seconds and the home button's response from 124 to 65 milliseconds.</p>
+      <p class="proj-links"><a href="https://github.com/shaunak3000/quiet-tv" target="_blank">Code ↗</a></p>
+    </div>
+  </details>
+</div>
+
+<footer>
+  <span>Shaunak Dabadghao, PhD</span>
+  <span>shaunak3000 [at] gmail [dot] com</span>
+</footer>
+<script>
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on');}),{threshold:0.05});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const target=location.hash&&document.getElementById(location.hash.slice(1));
+if(target&&target.tagName==='DETAILS'){target.open=true;target.classList.add('on');}
+</script>
+</body>
+</html>
